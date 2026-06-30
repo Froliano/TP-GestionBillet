@@ -1,0 +1,60 @@
+services:
+  identity:
+    build: ./identity
+    container_name: identity-service
+    expose:
+      - "4001"
+    environment:
+      - PORT=4001
+      - DB_PATH=/app/data/identity.db
+    volumes:
+      - identity-data:/app/data
+
+  inventory:
+    build: ./inventory
+    container_name: inventory-service
+    expose:
+      - "4002"
+    environment:
+      - PORT=4002
+      - DB_PATH=/app/data/inventory.db
+    volumes:
+      - inventory-data:/app/data
+
+  payment:
+    build: ./payment
+    container_name: payment-service
+    expose:
+      - "4003"
+    environment:
+      - PORT=4003
+      - DB_PATH=/app/data/payment.db
+      - MAX_AMOUNT=500
+    volumes:
+      - payment-data:/app/data
+
+  booking:
+    build: ./booking
+    container_name: booking-service
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DB_PATH=/app/data/booking.db
+      - IDENTITY_URL=http://identity:4001
+      - INVENTORY_URL=http://inventory:4002
+      - PAYMENT_URL=http://payment:4003
+      - HTTP_TIMEOUT_MS=3000
+      - CLIENT_TOKEN=${CLIENT_TOKEN:-super-secret-token-123}
+    volumes:
+      - booking-data:/app/data
+    depends_on:
+      - identity
+      - inventory
+      - payment
+
+volumes:
+  identity-data:
+  inventory-data:
+  payment-data:
+  booking-data:

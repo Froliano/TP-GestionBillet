@@ -1,0 +1,18 @@
+# Dépendances
+node_modules/
+
+# Bases SQLite (générées au runtime)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Env
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
